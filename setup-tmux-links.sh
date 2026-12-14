@@ -14,6 +14,7 @@ for tool in "${REPO_ROOT}/tmux/tmux-file-picker/tmux-file-picker" \
   "${REPO_ROOT}/tmux/tmux-tools/tmux-session-switcher" \
   "${REPO_ROOT}/tmux/tmux-tools/tmux-zoxide-session" \
   "${REPO_ROOT}/tmux/tmux-tools/tmux-zoxide-window" \
+  "${REPO_ROOT}/tmux/zt" \
   "${REPO_ROOT}/tools/nvim-diary.sh"
 do
   if [[ -x "${tool}" ]]; then
@@ -29,4 +30,5 @@ echo "  ${LOCAL_BIN}/tmux-file-picker"
 echo "  ${LOCAL_BIN}/tmux-session-switcher"
 echo "  ${LOCAL_BIN}/tmux-zoxide-session"
 echo "  ${LOCAL_BIN}/tmux-zoxide-window"
+echo "  ${LOCAL_BIN}/zt"
 echo "  ${LOCAL_BIN}/nvim-diary.sh"

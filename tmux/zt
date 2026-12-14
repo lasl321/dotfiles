@@ -1,0 +1,40 @@
+#!/usr/bin/env bash
+# zt — jump to a directory with zoxide and open it in a new tmux window
+# with two side-by-side panes. Must be run from inside tmux.
+#
+# Usage:
+#   zt <query...>   resolve the directory with zoxide (same matching as `z`)
+#   zt              pick from your top 50 zoxide directories
+
+set -euo pipefail
+
+LIMIT=50   # how many zoxide directories to offer when run with no arguments
+
+die() { echo "zt: $*" >&2; exit 1; }
+
+command -v zoxide >/dev/null || die "zoxide is not installed"
+command -v tmux   >/dev/null || die "tmux is not installed"
+command -v fzf    >/dev/null || die "fzf is not installed"
+[[ -n ${TMUX:-} ]] || die "must be run from inside a tmux session"
+
+# 1. Resolve the target directory
+if (( $# > 0 )); then
+  dir=$(zoxide query -- "$@" 2>/dev/null) || die "no match for: $*"
+else
+  list=$(zoxide query --list 2>/dev/null | head -n "$LIMIT")
+  [[ -n $list ]] || die "zoxide has no directories yet"
+  dir=$(fzf --prompt='dir> ' --height=40% --reverse <<<"$list") || die "nothing selected"
+fi
+
+[[ -d $dir ]] || die "not a directory: $dir"
+
+# Record the visit, since this script doesn't go through `z`
+zoxide add -- "$dir"
+
+# 2. Open a new window with two panes, left and right, both in $dir
+name=$(basename -- "$dir")
+name=${name//[.:]/_}   # tmux forbids '.' and ':' in names
+
+win=$(tmux new-window -P -F '#{window_id}' -n "$name" -c "$dir")
+tmux split-window -h -t "$win" -c "$dir"
+tmux select-pane -t "$win" -L
