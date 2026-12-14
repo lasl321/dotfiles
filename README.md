@@ -111,7 +111,7 @@ A comprehensive `Brewfile` for managing macOS packages and applications. Include
 ├── tools/          # Standalone helper scripts
 ├── wezterm/        # Wezterm configuration
 ├── GEMINI.md       # Commit conventions for Gemini
-├── LICENSE         # Unlicense (public domain)
+├── LICENSE         # MIT
 └── setup-tmux-links.sh # Symlinks tmux config/tools into place
 ```
 
@@ -161,4 +161,4 @@ ln -s ~/code/dotfiles/claude/statusline-command.sh ~/.claude/statusline-command.
 
 ## License
 
-Released into the public domain under [The Unlicense](./LICENSE).
+Released under the [MIT License](./LICENSE).
