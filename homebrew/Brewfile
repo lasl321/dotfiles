@@ -45,6 +45,9 @@ brew "pass"
 # Easy-to-use command-line double-entry accounting tool
 brew "hledger"
 
+# Static analysis and lint tool, for (ba)sh scripts
+brew "shellcheck"
+
 # ------------------------------------------------
 # Editors & IDEs
 # ------------------------------------------------
