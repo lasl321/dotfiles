@@ -16,7 +16,7 @@ A modern Neovim configuration using [lazy.nvim](https://github.com/folke/lazy.nv
 A feature-rich `.tmux.conf` utilizing [TPM](https://github.com/tmux-plugins/tpm). Key features:
 - **Catppuccin Theme**: Consistent mocha styling.
 - **Status Bar**: Displays CPU usage, battery status, weather, and uptime.
-- **Persistence**: Auto-saving and restoring sessions via `tmux-resurrect` and `tmux-continuum`.
+- **Persistence**: Auto-saving sessions via `tmux-continuum`, with manual restore via `tmux-resurrect` (`prefix` + `Ctrl-r`).
 - **Popups**: Quick access to `lazygit`, a `tmux-file-picker` popup, `tmux-zoxide-window`, and an `nvim-diary.sh` popup for quick notes.
 - **Submodules**: [tmux-file-picker](https://github.com/raine/tmux-file-picker) (fzf-based file path picker, handy for AI coding assistants) and [tmux-tools](https://github.com/raine/tmux-tools) (session switcher and zoxide-based session/window pickers) are vendored as git submodules.
 
