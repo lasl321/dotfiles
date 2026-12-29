@@ -23,7 +23,7 @@ A feature-rich `.tmux.conf` utilizing [TPM](https://github.com/tmux-plugins/tpm)
 ### Terminal Emulators
 - **[Alacritty](./alacritty)**: Performance-focused terminal configuration.
 - **[Wezterm](./wezterm)**: Configuration using the [Monaspace](https://monaspace.githubnext.com/) font family for consistent typography.
-- **[Ghostty](./ghostty)**: TokyoNight theme, hidden title bar, and Monaspace Neon/Radon fonts with extended ligature/stylistic-set features.
+- **[Ghostty](./ghostty)**: TokyoNight theme, hidden title bar, and the [OpenMono](https://openmono.com/) Nerd font.
 
 ### [Git](./git)
 Global `.gitconfig` for consistent version control settings.
@@ -143,6 +143,10 @@ Install all packages from the Brewfile:
 ```bash
 brew bundle --file ~/code/dotfiles/homebrew/Brewfile
 ```
+
+### Ghostty
+
+The config uses OpenMono Nerd, which isn't in the Brewfile. Download it from the [OpenMono releases](https://github.com/anomalyco/openmono/releases) and copy the `OpenMonoNerd-*.ttf` files into `~/Library/Fonts`.
 
 ### Claude Code
 
